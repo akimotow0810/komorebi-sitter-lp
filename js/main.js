@@ -1,16 +1,64 @@
 /**
- * こもれびシッター 初回お試しプランLP インタラクション制御
+ * こもれびシッター「あそび育」2時間トライアルLP インタラクション制御
  * - スクロール連動フェードイン
- * - サービス指針 3H / 補足アコーディオン開閉
- * - かんたん料金シミュレーター＆予約フォーム自動連携
- * - 保育レポート拡大モーダル・予約完了モーダル
- * - フローティングCTAの表示制御
+ * - 年齢別 2時間タイムラインのタブ切り替え
+ * - 2時間トライアル料金シミュレーター＆予約フォーム自動連携
+ * - よくあるご質問アコーディオン開閉
+ * - デジタル成長日誌サンプルモーダル・仮予約完了モーダル
+ * - フローティングCTA表示制御
  */
+
+const AGE_TIMELINES = {
+  baby: {
+    badge: "生後6ヶ月〜1歳（乳児）の2時間例",
+    title: "五感にやさしく触れる・安心スキンシップ中心の2時間",
+    items: [
+      { time: "00〜15分", head: "うがい手洗い・引き継ぎ＆室内セーフティ点検", body: "授乳・ミルクの時間、お昼寝サイン、アレルギーや触れてほしくない場所を確認します。" },
+      { time: "15〜55分", head: "わらべうた・布絵本・音の鳴る積み木あそび", body: "赤ちゃんのペースに合わせて視線を合わせながら、手遊びうたや指先を使う穏やかな遊びを楽しみます。" },
+      { time: "55〜75分", head: "おむつ替え・水分／ミルク補給＆途中写真レポート送信", body: "生活リズムを崩さずケアを行い、保護者さまのスマホへ笑顔のスナップ写真をお送りします。" },
+      { time: "75〜115分", head: "抱っこでの絵本の読み聞かせ・お昼寝見守り", body: "眠くなったサインに合わせて優しく寝かしつけ、呼吸と姿勢をこまめに見守りながら成長日誌を記入します。" },
+      { time: "115〜120分", head: "お帰り時の引き継ぎ＆デジタル成長日誌のお届け", body: "体温・水分量・ご機嫌の様子を写真付き日誌でご報告して完了です。" }
+    ]
+  },
+  toddler: {
+    badge: "2〜3歳（幼児）の2時間例",
+    title: "「自分でやってみたい！」を引き出す工作＆からだ遊び",
+    items: [
+      { time: "00〜10分", head: "ご挨拶＆好きなおもちゃでアイスブレイク", body: "人見知りのお子さまも安心できるよう、まずは距離感を大切にお気に入りのおもちゃから仲良くなります。" },
+      { time: "10〜55分", head: "ちぎり絵・シール工作＆色分け積み木チャレンジ", body: "シッター持参の安全工作キットで指先を使いながら、「できた！」の達成感を一緒に喜びます。" },
+      { time: "55〜70分", head: "おやつ・水分補給タイム＆スマホへ途中写真レポート", body: "手洗いを楽しく歌いながら済ませ、保護者さまへ元気に遊んでいる写真をLINE/メールで送信します。" },
+      { time: "70〜110分", head: "リトミック・ボール遊び＆対話式の絵本読み聞かせ", body: "体を動かして発散したあと、絵本で気持ちを落ち着かせながら一緒にお片付けゲームを行います。" },
+      { time: "110〜120分", head: "完成した作品のお披露目＆デジタル成長日誌の共有", body: "作った作品を保護者さまへ誇らしげに見せる時間をつくり、成長のポイントをご報告します。" }
+    ]
+  },
+  preschool: {
+    badge: "4〜6歳（年少〜年長）の2時間例",
+    title: "創造力と言葉を広げる・テーマ探求型あそび育",
+    items: [
+      { time: "00〜10分", head: "今日の「あそび作戦会議」＆安全確認", body: "工作・絵本・英語カード・公園探検などから、お子さま自身が「今日はこれをやる！」と主体的に選びます。" },
+      { time: "10〜60分", head: "立体クラフト制作・お店屋さんごっこ", body: "空き箱や折り紙を使って街やお店を設計。数字や言葉のやり取りを遊びの中に自然に織り込みます。" },
+      { time: "60〜75分", head: "休憩・水分補給＆スマホへ途中写真レポート送信", body: "制作途中の真剣な表情や笑顔を写真に収め、保護者さまへリアルタイムでお知らせします。" },
+      { time: "75〜110分", head: "英語のうた・リズムゲーム＆図鑑や絵本の読み広げ", body: "遊びの中で生まれた「なんで？」を図鑑や絵本で一緒に調べ、知的好奇心をぐんと伸ばします。" },
+      { time: "110〜120分", head: "お片付け＆デジタル成長日誌の配信", body: "次に会うときの楽しみも話しながら笑顔で引き継ぎ。成長日誌をスマホへお届けします。" }
+    ]
+  },
+  elementary: {
+    badge: "小学1〜3年生の2時間例",
+    title: "宿題スッキリ＋探求クラフトで充実の放課後タイム",
+    items: [
+      { time: "00〜10分", head: "今日の予定確認＆宿題スケジュールづくり", body: "「何分までに宿題を終わらせて遊ぶか」を一緒に決め、自分で時間を管理する力を育てます。" },
+      { time: "10〜50分", head: "学校の宿題・音読チェック＆つまずきサポート", body: "答えを教えるのではなく「どこまで分かった？」と寄り添いながら、楽しくやり切る達成感を応援します。" },
+      { time: "50〜65分", head: "おやつ休憩＆途中経過レポート送信", body: "宿題完了のご報告と元気な様子をスマホへお知らせします。" },
+      { time: "65〜110分", head: "ボードゲーム・本格ペーパークラフト・自由研究アイデア", body: "集中したあとのご褒美タイムとして、思考力を使うボードゲームや工作を全力で楽しみます。" },
+      { time: "110〜120分", head: "明日の持ち物チェック＆デジタル日誌のご報告", body: "机の片付けまで済ませて引き継ぎ完了。学習の様子も日誌で詳しく共有します。" }
+    ]
+  }
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
   initFloatingCta();
-  initAccordions(".principle-trigger");
+  initAgeTimelineTabs();
   initAccordions(".acc-trigger");
   initPriceSimulator();
   initModals();
@@ -36,7 +84,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
   );
 
   targets.forEach((el) => observer.observe(el));
@@ -50,11 +98,7 @@ function initFloatingCta() {
   if (!cta) return;
 
   const updateVisibility = () => {
-    if (window.scrollY > 360) {
-      cta.classList.add("is-shown");
-    } else {
-      cta.classList.remove("is-shown");
-    }
+    cta.classList.toggle("is-shown", window.scrollY > 360);
   };
 
   window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -62,7 +106,54 @@ function initFloatingCta() {
 }
 
 /**
- * 汎用アコーディオン開閉（ARIA準拠）
+ * 年齢別・2時間過ごし方タイムラインのタブ制御
+ */
+function initAgeTimelineTabs() {
+  const tabs = document.querySelectorAll(".age-tab");
+  const container = document.getElementById("timelineContent");
+  if (!container || tabs.length === 0) return;
+
+  const render = (key) => {
+    const data = AGE_TIMELINES[key] || AGE_TIMELINES.baby;
+    const rows = data.items
+      .map(
+        (item) => `
+        <li class="tl-row">
+          <span class="tl-time">${escapeHtml(item.time)}</span>
+          <div class="tl-body">
+            <h4>${escapeHtml(item.head)}</h4>
+            <p>${escapeHtml(item.body)}</p>
+          </div>
+        </li>`
+      )
+      .join("");
+
+    container.innerHTML = `
+      <div class="tl-header">
+        <span class="tl-badge">${escapeHtml(data.badge)}</span>
+        <h3>${escapeHtml(data.title)}</h3>
+      </div>
+      <ol class="tl-list">${rows}</ol>
+    `;
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      render(tab.dataset.age);
+    });
+  });
+
+  render("baby");
+}
+
+/**
+ * 汎用アコーディオン開閉
  */
 function initAccordions(selector) {
   const triggers = document.querySelectorAll(selector);
@@ -80,10 +171,10 @@ function initAccordions(selector) {
 }
 
 /**
- * 初回お試し 料金シミュレーター
- * - 基本：3時間 9,900円（税込）、延長：30分毎 1,650円（税込）
- * - 兄弟2人目以降：シッター費50%OFF
- * - スタッフ交通費：990円（税込・一律）
+ * 2時間トライアル 料金シミュレーター
+ * - 基本：2時間 5,500円（税込・交通費＆保険込み）
+ * - 延長：30分毎 1,650円（税込）
+ * - ご兄弟追加：2人目以降 1,100円/時間（税込）
  * - こども家庭庁ベビーシッター割引券：1枚 2,200円引
  */
 function initPriceSimulator() {
@@ -97,26 +188,25 @@ function initPriceSimulator() {
   if (!totalEl || chips.length === 0) return;
 
   const state = {
-    hours: 3,
+    hours: 2,
     children: 1,
     vouchers: 0,
   };
 
   const calculate = () => {
-    const extraHalfHours = Math.max(0, (state.hours - 3) * 2);
-    const baseFee = 9900 + extraHalfHours * 1650;
+    const extraHalfHours = Math.max(0, (state.hours - 2) * 2);
+    const baseFee = 5500 + extraHalfHours * 1650;
     const siblingCount = Math.max(0, state.children - 1);
-    const siblingFee = Math.round(baseFee * 0.5 * siblingCount);
-    const transportFee = 990;
+    const siblingFee = Math.round(1100 * state.hours * siblingCount);
     const discount = state.vouchers * 2200;
-    const total = Math.max(0, baseFee + siblingFee + transportFee - discount);
+    const total = Math.max(0, baseFee + siblingFee - discount);
 
     baseEl.textContent = `${baseFee.toLocaleString("ja-JP")}円`;
     siblingEl.textContent = `${siblingFee.toLocaleString("ja-JP")}円`;
     discountEl.textContent = `-${discount.toLocaleString("ja-JP")}円`;
     totalEl.textContent = total.toLocaleString("ja-JP");
 
-    return { ...state, baseFee, siblingFee, transportFee, discount, total };
+    return { ...state, baseFee, siblingFee, discount, total };
   };
 
   chips.forEach((chip) => {
@@ -152,7 +242,7 @@ function initPriceSimulator() {
       }
 
       if (childInput && !childInput.value.trim()) {
-        childInput.value = `${res.children}人（例：4歳）`;
+        childInput.value = `${res.children}人（例：2歳）`;
       }
 
       if (voucherCheck) {
@@ -161,7 +251,7 @@ function initPriceSimulator() {
 
       if (banner && summaryText) {
         const voucherLabel = res.vouchers > 0 ? ` ／ 割引券 ${res.vouchers}枚利用` : "";
-        summaryText.textContent = `ご希望：${res.hours}時間・お子さま${res.children}人${voucherLabel}（お支払い目安：${res.total.toLocaleString("ja-JP")}円・税込）`;
+        summaryText.textContent = `ご希望：${res.hours}時間・お子さま${res.children}人${voucherLabel}（交通費込のお支払い目安：${res.total.toLocaleString("ja-JP")}円・税込）`;
         banner.hidden = false;
       }
 
@@ -176,7 +266,7 @@ function initPriceSimulator() {
 }
 
 /**
- * モーダル制御（保育レポート拡大・予約完了）
+ * モーダル制御
  */
 function initModals() {
   const reportBtn = document.getElementById("openReportModal");
@@ -217,7 +307,7 @@ function initModals() {
 }
 
 /**
- * Web予約フォームのバリデーション＆デモ完了モーダル表示
+ * 予約フォームのバリデーション＆完了モーダル
  */
 function initReserveForm() {
   const form = document.getElementById("reserveForm");
@@ -275,7 +365,7 @@ function initReserveForm() {
 }
 
 function escapeHtml(str) {
-  return str
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
