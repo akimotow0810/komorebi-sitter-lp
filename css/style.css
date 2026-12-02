@@ -84,6 +84,10 @@ button {
   object-position: 72% center;
 }
 
+.sp-br {
+  display: none;
+}
+
 /* スクロール連動フェードイン */
 .reveal {
   opacity: 0;
@@ -604,6 +608,7 @@ button {
   align-items: baseline;
   color: var(--pink);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .price-figure .num {
@@ -1988,7 +1993,13 @@ button {
 .sim-breakdown-list > div {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   padding: 4px 0;
+}
+
+.sim-breakdown-list dd {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sim-breakdown-list .is-discount dd {
@@ -3523,7 +3534,15 @@ button {
   .fcta-web {
     flex: 1;
     border-radius: 12px;
-    padding: 10px 8px;
+    padding: 11px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .fcta-web {
+    font-size: 0.78rem;
   }
 
   .fcta-label,
@@ -3532,46 +3551,268 @@ button {
   }
 
   .fcta-num {
-    font-size: 1.05rem;
+    font-size: 0.96rem;
   }
 
   .site-footer {
     padding-bottom: 94px;
   }
-}
 
-@media (max-width: 480px) {
-  .merit-section-pill {
-    padding: 10px 16px;
+  /* モバイル共通の自然な改行・サイズ調整 */
+  .sp-br {
+    display: inline;
   }
 
-  .merit-pill-mascot svg {
-    width: 36px;
-    height: 36px;
+  .trial-eyebrow {
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
-  .merit-section-pill h2 {
-    font-size: 0.86rem;
+  .trial-en {
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
   }
 
-  .merit-big-num {
-    font-size: 1.75rem;
+  .trial-circle-tag {
+    width: 56px;
+    height: 56px;
+    font-size: 1.08rem;
   }
+
+  .trial-sub-jp {
+    font-size: 1.02rem;
+    white-space: nowrap;
+  }
+
   .trial-colorful {
-    font-size: 2.3rem;
+    font-size: 2.25rem;
+    white-space: nowrap;
   }
 
-  .price-figure .num {
-    font-size: 2.75rem;
+  .trial-ribbon span {
+    font-size: 0.8rem;
+    padding: 8px 18px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .price-offer-body {
+    padding: 20px 18px 20px;
+  }
+
+  .price-offer-bar {
+    font-size: 0.82rem;
+    padding: 6px 18px;
+    margin-left: -18px;
+    white-space: nowrap;
+  }
+
+  .price-duration {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .btn-primary--lg {
+    width: 100%;
+    font-size: 0.96rem;
+    padding: 15px 20px;
+    white-space: nowrap;
+  }
+
+  .scenes-heading {
+    font-size: clamp(1.06rem, 4.4vw, 1.38rem);
+    line-height: 1.5;
+  }
+
+  .concerns-lead {
+    font-size: clamp(0.92rem, 3.8vw, 1.18rem);
+    letter-spacing: 0.04em;
+  }
+
+  .intro-center {
+    padding: 12px 4px;
+  }
+
+  .intro-sub {
+    font-size: clamp(0.84rem, 3.6vw, 1.05rem);
+    white-space: nowrap;
+  }
+
+  .intro-heading {
+    font-size: clamp(1.38rem, 5.5vw, 1.85rem);
+  }
+
+  .intro-heading-lg {
+    font-size: clamp(2.15rem, 8.6vw, 2.8rem);
+    white-space: nowrap;
+  }
+
+  .intro-desc {
+    font-size: 0.84rem;
+  }
+
+  .intro-desc br {
+    display: none;
+  }
+
+  .hygiene-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hygiene-card {
+    width: auto;
+    padding: 12px 6px;
+    font-size: 0.7rem;
+  }
+
+  .other-services-pill {
+    font-size: clamp(0.68rem, 3.1vw, 0.86rem);
+    padding: 5px 14px;
+    white-space: nowrap;
+  }
+
+  .director-card-tab {
+    display: flex;
+    width: 100%;
+    font-size: 0.86rem;
+    padding: 12px 16px;
+    border-radius: 0;
+  }
+
+  .director-card-body {
+    padding: 22px 18px 26px;
+  }
+
+  .principles-header h2 {
+    font-size: clamp(1.22rem, 4.8vw, 1.65rem);
+    line-height: 1.45;
   }
 
   .section-slash-heading h2 {
-    font-size: 1.45rem;
+    font-size: clamp(1.12rem, 4.5vw, 1.45rem);
+    gap: 10px;
+    white-space: nowrap;
   }
 
   .section-slash-heading h2::before,
   .section-slash-heading h2::after {
-    width: 30px;
+    width: 22px;
+  }
+
+  .section-slash-heading--white h2 {
+    padding: 10px 18px;
+  }
+
+  .simulator-card {
+    padding: 24px 16px;
+  }
+
+  .simulator-head h3 {
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .voice-main {
+    padding: 28px 18px 24px;
+  }
+
+  .voice-headline {
+    font-size: 1.08rem;
+  }
+
+  .bracket-heading {
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .bracket-heading::before,
+  .bracket-heading::after {
+    font-size: 1.6rem;
+  }
+
+  .reserve-head h2 {
+    font-size: clamp(1.32rem, 5.4vw, 1.75rem);
+  }
+
+  .btn-primary--submit {
+    font-size: 0.8rem;
+    padding: 14px 12px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .point-heading h3 {
+    font-size: clamp(1.12rem, 4.3vw, 1.45rem);
+  }
+
+  .vertical-catch {
+    left: 6px;
+  }
+
+  .age-tab {
+    font-size: 0.78rem;
+    padding: 10px 6px;
+    white-space: nowrap;
+  }
+
+  .footer-brand {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .price-offer-main {
+    gap: 10px;
+  }
+
+  .price-duration {
+    font-size: 0.9rem;
+    padding: 5px 12px;
+  }
+
+  .price-figure .unit {
+    font-size: 1.2rem;
+  }
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .brand-sub {
+    font-size: 0.58rem;
+  }
+
+  .header-cta {
+    font-size: 0.74rem;
+    padding: 7px 12px;
+  }
+
+  .merit-section-pill {
+    padding: 10px 14px;
+  }
+
+  .merit-pill-mascot svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .merit-section-pill h2 {
+    font-size: clamp(0.76rem, 3.5vw, 0.88rem);
+  }
+
+  .merit-big-num {
+    font-size: 1.65rem;
+  }
+
+  .trial-colorful {
+    font-size: 2.05rem;
+  }
+
+  .price-figure .num {
+    font-size: 2.55rem;
   }
 
   .polaroid-cards {
@@ -3579,7 +3820,7 @@ button {
   }
 
   .reserve-form {
-    padding: 24px 18px;
+    padding: 24px 16px;
   }
 
   .tel-number {
